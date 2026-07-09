@@ -1,0 +1,57 @@
+# Secrets / local settings
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+.venv*/
+
+# PyInstaller / build outputs
+build/
+dist/
+*.spec~
+
+# Local temporary folders
+.tmp/
+*.tmp
+*.log
+*.zip
+startup_error.txt
+github_upload/
+.agents/
+.codex/
+
+# Release/build artifact folders
+release/
+release_app/
+release_debug/
+release_folder/
+release_folder_fixed/
+single_exe/
+
+# Generated executables and manuals
+distribute/
+manual/
+*.exe
+*.pptx
+
+# Extra/generated icon previews
+icon/extracted_*.png
+icon/AzureSpeechTTS_cropped.png
+icon/AzureSpeechTTS_zoomed.png
+icon/AzureSpeechTTS_16.png
+icon/AzureSpeechTTS_48.png
+icon/AzureSpeechTTS_64.png
+icon/AzureSpeechTTS_128.png
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
