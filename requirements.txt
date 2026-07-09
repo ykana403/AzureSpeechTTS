@@ -1,4 +1,4 @@
-customtkinter
+﻿customtkinter
 python-dotenv
 requests
 truststore

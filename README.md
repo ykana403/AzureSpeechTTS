@@ -1,88 +1,123 @@
-# Azure AI Speech TTS デスクトップアプリ
+﻿# Azure AI Speech TTS Desktop App
 
-Windows 向けの Python 製 TTS アプリです。Azure AI Speech を使い、入力した日本語テキストを MP3 または WAV の音声ファイルとして保存できます。
+## プロジェクト概要
 
-## 1. インストール方法
+Azure AI Speech の Text to Speech を使い、日本語テキストを MP3 または WAV の音声ファイルとして保存する Windows 向けデスクトップアプリです。
 
-Python 3.11 または 3.12 をインストールしてください。
+GUI は `customtkinter` で作成し、Azure Speech の REST API へ SSML を送信して音声を生成します。
 
-> Python 3.14 では `azure-cognitiveservices-speech` の対応パッケージが見つからない場合があります。Windows では Python 3.12 の利用を推奨します。
+## アプリの目的
 
-```powershell
-py -3.12 --version
-```
+短い文章を手入力してすぐ音声化する用途と、テキストファイルを読み込んで行ごとに音声ファイルを一括生成する用途の両方に対応します。
 
-仮想環境を作成して有効化します。
+## 主な機能
+
+- Azure Speech キーとリージョンの入力、保存
+- 複数行テキスト入力欄の表示、非表示
+- テキストファイルの読み込み
+- 改行ごとの音声ファイル一括生成
+- 音声モデル選択
+- 話速、ピッチ、音量の調整
+- 保存形式選択: `mp3` / `wav`
+- 保存先ファイル、保存先フォルダの選択
+- 処理中表示、エラー表示、生成完了メッセージ
+- Windows の二重起動防止
+- アプリアイコン設定
+
+## 使用技術・ライブラリ
+
+- Python 3.11 以上
+- customtkinter
+- python-dotenv
+- requests
+- truststore
+- Azure AI Speech Text to Speech REST API
+- PyInstaller
+
+## 動作環境
+
+- Windows 10 / Windows 11
+- Python 3.11 以上
+- Azure AI Speech リソース
+- インターネット接続
+
+## インストール方法
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-必要なライブラリをインストールします。
-
-```powershell
 pip install -r requirements.txt
 ```
 
-## 2. .env の設定方法
+Python 3.12 がない場合は、Python 3.11 以上で仮想環境を作成してください。
 
-`.env.example` をコピーして `.env` を作成します。
-
-```powershell
-Copy-Item .env.example .env
-```
-
-作成した `.env` を開き、Azure Speech のキーとリージョンを設定します。
-
-```env
-AZURE_SPEECH_KEY=your_actual_key_here
-AZURE_SPEECH_REGION=japaneast
-```
-
-## 3. Azure Speech のキーとリージョンの入力方法
-
-Azure Portal で Azure AI Speech リソースを作成し、リソース画面の「キーとエンドポイント」から次の値を確認します。
-
-- `AZURE_SPEECH_KEY`: キー 1 またはキー 2
-- `AZURE_SPEECH_REGION`: リージョン名。東日本の場合は `japaneast`
-
-`.env` の `your_actual_key_here` を実際のキーに置き換えてください。
-
-## 4. 起動方法
-
-仮想環境を有効化した状態で、次のコマンドを実行します。
+## 起動方法
 
 ```powershell
 python app.py
 ```
 
-## 5. 使い方
+exe を作成する場合:
 
-1. 読み上げたいテキストを入力します。
-2. テキストファイルを使う場合は「テキストファイル読込」から `.txt` ファイルを選択します。
-3. 音声モデルを選択します。
-4. 話速、ピッチ、音量を調整します。
-5. 保存形式として `mp3` または `wav` を選択します。
-6. 「保存先選択」から保存するファイル名を指定します。
-7. 「音声生成」を押します。
-8. 生成が完了すると、指定した場所に音声ファイルが保存されます。
+```powershell
+pyinstaller AzureSpeechTTS.spec
+```
 
-## 6. 商用利用時の注意
+## ディレクトリ構成
 
-商用利用する場合は、Microsoft Azure の利用規約、Azure AI Speech の価格、ライセンス、音声モデルの利用条件を必ず確認してください。
+```text
+.
+├─ app.py
+├─ README.md
+├─ codex_notes.md
+├─ development_log.md
+├─ TODO.md
+├─ requirements.txt
+├─ .env.example
+├─ .gitignore
+├─ AzureSpeechTTS.spec
+├─ create_manual_pptx.py
+└─ icon/
+   ├─ AzureSpeechTTS.ico
+   ├─ AzureSpeechTTS_32.png
+   ├─ AzureSpeechTTS_96.png
+   ├─ AzureSpeechTTS_256.png
+   └─ TTS_transparent_style_icon_2.png
+```
 
-## 動作確認手順
+ローカル環境には `build/`、`dist/`、`distribute/`、`.venv/`、`.env` などが作成される場合があります。これらはGit管理対象外です。
 
-1. `py -3.12 --version` で Python 3.12 が使えることを確認します。
-2. `py -3.12 -m venv .venv` で仮想環境を作成します。
-3. `.\.venv\Scripts\Activate.ps1` で仮想環境を有効化します。
-4. `pip install -r requirements.txt` で依存ライブラリをインストールします。
-5. `Copy-Item .env.example .env` で `.env` を作成します。
-6. `.env` に Azure Speech のキーとリージョンを設定します。
-7. `python app.py` でアプリを起動します。
-8. テキスト欄に `こんにちは。Azure AI Speech の動作確認です。` と入力します。
-9. テキストファイル読込を確認する場合は、`.txt` ファイルを作成して「テキストファイル読込」から選択します。
-10. 音声モデル、話速、ピッチ、音量、保存形式を選択します。
-11. 保存先を選び、「音声生成」を押します。
-12. 完了メッセージが表示され、指定した MP3 または WAV ファイルが再生できることを確認します。
+## 必要な環境変数
+
+`.env.example` を `.env` にコピーし、値を設定してください。
+
+```env
+AZURE_SPEECH_KEY=
+AZURE_SPEECH_REGION=
+```
+
+`AZURE_SPEECH_KEY` には Azure Portal の Speech リソースで確認できるキーを設定します。`AZURE_SPEECH_REGION` にはリソースのリージョン名を設定します。
+
+## 使い方
+
+1. アプリを起動します。
+2. Azure Speech キーとリージョンを入力します。
+3. 必要に応じて「設定を保存」を押します。
+4. 「テキスト入力」を押して文章を入力するか、「テキストファイル読込」から `.txt` ファイルを読み込みます。
+5. 音声モデル、保存形式、話速、ピッチ、音量を選択します。
+6. 1つの音声ファイルを作る場合は保存先ファイルを選び、「音声生成」を押します。
+7. 行ごとに音声ファイルを作る場合は保存フォルダを選び、「行ごと音声生成」を押します。
+
+## 今後の予定
+
+- exe配布手順の整理
+- GitHub Releases への配布ファイル登録
+- Azure Speech SDK 版への移行検討
+- 複数テキストファイルの一括読み込み
+- 音声プレビュー再生機能
+- 設定画面の分離
+- 自動テストの追加
+
+## 注意事項
+
+APIキーや `.env` はGitHubへアップロードしないでください。商用利用する場合は、Microsoft Azure の利用規約、料金、音声モデルの利用条件を必ず確認してください。
