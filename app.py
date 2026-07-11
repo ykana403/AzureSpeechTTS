@@ -189,7 +189,7 @@ class TextToSpeechApp(ctk.CTk):
         self.attributes("-topmost", True)
         self.after(1000, lambda: self.attributes("-topmost", False))
 
-        ctk.set_appearance_mode("System")
+        ctk.set_appearance_mode("Light")
         ctk.set_default_color_theme("blue")
         self.option_add("*Font", f"{UI_FONT_FAMILY} 9")
 
